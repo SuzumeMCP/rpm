@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SuzumeMCP DNF/RPM リポジトリ</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans JP", sans-serif; max-width: 720px; margin: 48px auto; padding: 0 24px; line-height: 1.7; color: #111827; }
+    a { color: #2563eb; }
+    code, pre { background: #f3f4f6; border-radius: 6px; }
+    code { padding: 2px 5px; }
+    pre { padding: 12px 14px; overflow-x: auto; }
+    @media (prefers-color-scheme: dark) { body { color: #f3f4f6; background: #0b1020; } a { color: #60a5fa; } code, pre { background: #1f2937; } }
+  </style>
+</head>
+<body>
+  <h1>SuzumeMCP DNF/RPM リポジトリ</h1>
+  <p>このエンドポイントは <strong>RPM のメタデータ（<code>repodata/</code>）と公開鍵（<code>gpg.key</code>）</strong> のみを配信します。</p>
+  <p><code>.rpm</code> パッケージ本体は <a href="https://github.com/SuzumeMCP/suzumemcp/releases">SuzumeMCP/suzumemcp の Releases</a> に置かれ、<code>createrepo_c --location-prefix</code> によりメタデータから Releases の実体へ直リンクされます。</p>
+  <ul>
+    <li><code>https://suzumemcp.dttjp.com/rpm/stable/repodata/</code> — 安定版（Stable）</li>
+    <li><code>https://suzumemcp.dttjp.com/rpm/prerelease/repodata/</code> — 準安定版（PreRelease）</li>
+    <li><code>https://suzumemcp.dttjp.com/rpm/gpg.key</code> — 公開鍵</li>
+  </ul>
+  <p><strong>現在、パッケージはまだ公開されていません。</strong>メタデータと公開鍵は初回リリース時に配置されます。</p>
+  <p><a href="https://github.com/SuzumeMCP/rpm">リポジトリ</a> · <a href="https://github.com/SuzumeMCP/suzumemcp">SuzumeMCP</a> · <a href="https://suzumemcp.dttjp.com/">公式サイト</a></p>
+</body>
+</html>
