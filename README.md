@@ -15,9 +15,11 @@
 
 - `.rpm` パッケージ本体には Releases へアップロードする前に必ず GPG 署名を埋め込みます（`rpm --addsign <file>.rpm` または `rpmsign --addsign`）
 - `repodata/repomd.xml` にも GPG 離脱署名（`repomd.xml.asc`）を付与します
-- 公開鍵: `https://suzumemcp.dttjp.com/rpm/gpg.key`
+- 公開鍵: `https://suzumemcp.dttjp.com/rpm/gpg.key`（`curl` で取得する場合は GitHub 直リンク: `https://raw.githubusercontent.com/SuzumeMCP/rpm/gh-pages/gpg.key`）
 
 ## 使い方（予定・パッケージ未公開）
+
+> **注意:** `gpgkey=` に `raw.githubusercontent.com` の GitHub 直リンクを使っているのは、素の `curl` で公開鍵を取得したときに Cloudflare 無料プランの Bot Fight Mode が返す HTTP 403 を回避するためです。
 
 ```ini
 # /etc/yum.repos.d/suzumemcp.repo
@@ -27,7 +29,7 @@ baseurl=https://suzumemcp.dttjp.com/rpm/stable/
 enabled=1
 gpgcheck=1
 repo_gpgcheck=1
-gpgkey=https://suzumemcp.dttjp.com/rpm/gpg.key
+gpgkey=https://raw.githubusercontent.com/SuzumeMCP/rpm/gh-pages/gpg.key
 
 [suzumemcp-prerelease]
 name=SuzumeMCP (PreRelease)
@@ -35,7 +37,7 @@ baseurl=https://suzumemcp.dttjp.com/rpm/prerelease/
 enabled=0
 gpgcheck=1
 repo_gpgcheck=1
-gpgkey=https://suzumemcp.dttjp.com/rpm/gpg.key
+gpgkey=https://raw.githubusercontent.com/SuzumeMCP/rpm/gh-pages/gpg.key
 ```
 
 ## ブランチ構成
