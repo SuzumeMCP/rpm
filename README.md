@@ -1,0 +1,57 @@
+# rpm
+
+**SuzumeMCP の Fedora / RHEL 系向け DNF/RPM リポジトリのメタデータと公開鍵のみ** を配信するリポジトリです。
+
+- 配信 URL（予定）: `https://suzumemcp.dttjp.com/rpm/`（GitHub Pages を有効化し、`gh-pages` ブランチから配信）
+- ここに置くもの: `stable/repodata/`・`prerelease/repodata/` のメタデータと `gpg.key` のみ
+- **`.rpm` 本体は置きません** — 実体は [`SuzumeMCP/suzumemcp` の Releases](https://github.com/SuzumeMCP/suzumemcp/releases) にアップロードし、`createrepo_c --location-prefix="https://github.com/SuzumeMCP/suzumemcp/releases/download/<tag>"` で生成したメタデータから Releases を直リンクします（リダイレクト不要）
+
+## チャンネル構成
+
+| ディレクトリ | 対応チャンネル |
+| :--- | :--- |
+| `stable/` | 安定版（Stable） |
+| `prerelease/` | 準安定版（PreRelease） |
+
+- `.rpm` パッケージ本体には Releases へアップロードする前に必ず GPG 署名を埋め込みます（`rpm --addsign <file>.rpm` または `rpmsign --addsign`）
+- `repodata/repomd.xml` にも GPG 離脱署名（`repomd.xml.asc`）を付与します
+- 公開鍵: `https://suzumemcp.dttjp.com/rpm/gpg.key`
+
+## 使い方（予定・パッケージ未公開）
+
+```ini
+# /etc/yum.repos.d/suzumemcp.repo
+[suzumemcp-stable]
+name=SuzumeMCP (Stable)
+baseurl=https://suzumemcp.dttjp.com/rpm/stable/
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://suzumemcp.dttjp.com/rpm/gpg.key
+
+[suzumemcp-prerelease]
+name=SuzumeMCP (PreRelease)
+baseurl=https://suzumemcp.dttjp.com/rpm/prerelease/
+enabled=0
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://suzumemcp.dttjp.com/rpm/gpg.key
+```
+
+## ブランチ構成
+
+| ブランチ | 内容 |
+| :--- | :--- |
+| `main` | README・LICENSE |
+| `gh-pages` | GitHub Pages 配信内容（`.nojekyll`, `index.html`、および将来のメタデータ／公開鍵） |
+
+## 関連リンク
+
+- 総括・仕様: <https://github.com/SuzumeMCP/suzumemcp>
+- アーキテクチャ確定仕様 §5・§7: <https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md>
+- APT リポジトリ: <https://github.com/SuzumeMCP/apt>
+- [コントリビューションガイド](https://github.com/SuzumeMCP/.github/blob/main/CONTRIBUTING.md) · [セキュリティ](https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md)
+
+## ライセンス
+
+MIT — Copyright (c) 2026 SuzumeMCP Contributors
