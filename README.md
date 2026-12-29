@@ -3,37 +3,45 @@
 </p>
 
 <h1 align="center">SuzumeMCP</h1>
-<p align="center"><b>🍬 rpm — DNF/RPM リポジトリのメタデータ＆公開鍵（Fedora / RHEL）</b></p>
+<p align="center"><b>🍬 rpm — DNF/RPM repository metadata &amp; public key (Fedora / RHEL)</b></p>
 
 <p align="center">
-  <a href="https://suzumemcp.dttjp.com">🌐 公式サイト</a> ・
+  <a href="https://suzumemcp.dttjp.com">🌐 Official site</a> ・
   <a href="https://github.com/SuzumeMCP">♡ GitHub Organization</a> ・
   <a href="https://github.com/SuzumeMCP/suzumemcp/releases">🎁 Releases</a> ・
   <a href="https://github.com/SuzumeMCP/plugins">🧸 Plugins</a>
 </p>
 
-> 🍬 **SuzumeMCP の Fedora / RHEL 系向け DNF/RPM リポジトリのメタデータと公開鍵のみ** を配信するリポジトリです。
+<p align="center">
+  <b>English</b> ・ <a href="README.ja.md">日本語</a>
+</p>
+
+> 🍬 This repository serves **only the metadata and public key of SuzumeMCP's DNF/RPM repository for Fedora / RHEL systems**.
 >
-> ✨ *MCP を、どの端末からでも。*
+> ✨ *MCP, from any device.*
 
-- 🌐 配信 URL（予定）: `https://suzumemcp.dttjp.com/rpm/`（GitHub Pages を有効化し、`gh-pages` ブランチから配信）
-- 📦 ここに置くもの: `stable/repodata/`・`prerelease/repodata/` のメタデータと `gpg.key` のみ
-- 🚫 **`.rpm` 本体は置きません** — 実体は [`SuzumeMCP/suzumemcp` の Releases](https://github.com/SuzumeMCP/suzumemcp/releases) にアップロードし、`createrepo_c --location-prefix="https://github.com/SuzumeMCP/suzumemcp/releases/download/<tag>"` で生成したメタデータから Releases を直リンクします（リダイレクト不要）
+> 🚧 **SuzumeMCP is self-hosted only.** There is NO official cloud, hosted, or SaaS edition. See the "Self-hosted only" section below and [NOTICE](NOTICE) for the trademark terms.
 
-## 🎀 チャンネル構成
+- 🌐 Distribution URL (planned): `https://suzumemcp.dttjp.com/rpm/` (GitHub Pages enabled, served from the `gh-pages` branch)
+- 📦 What is stored here: only the `stable/repodata/` and `prerelease/repodata/` metadata and `gpg.key`
+- 🚫 **No `.rpm` packages are stored here** — the actual files are uploaded to [`SuzumeMCP/suzumemcp` Releases](https://github.com/SuzumeMCP/suzumemcp/releases), and metadata generated with `createrepo_c --location-prefix="https://github.com/SuzumeMCP/suzumemcp/releases/download/<tag>"` links directly to Releases (no redirect needed)
 
-| ディレクトリ | 対応チャンネル |
+## 🎀 Channel layout
+
+| Directory | Channel |
 | :--- | :--- |
-| `stable/` | 安定版（Stable） |
-| `prerelease/` | 準安定版（PreRelease） |
+| `stable/` | Stable |
+| `prerelease/` | PreRelease |
 
-- `.rpm` パッケージ本体には Releases へアップロードする前に必ず GPG 署名を埋め込みます（`rpm --addsign <file>.rpm` または `rpmsign --addsign`）
-- `repodata/repomd.xml` にも GPG 離脱署名（`repomd.xml.asc`）を付与します
-- 🔑 公開鍵: `https://suzumemcp.dttjp.com/rpm/gpg.key`（`curl` で取得する場合は GitHub 直リンク: `https://raw.githubusercontent.com/SuzumeMCP/rpm/gh-pages/gpg.key`）
+- Every `.rpm` package must have a GPG signature embedded before it is uploaded to Releases (`rpm --addsign <file>.rpm` or `rpmsign --addsign`)
+- `repodata/repomd.xml` also gets a detached GPG signature (`repomd.xml.asc`)
+- 🔑 Public key (published at the first release): `https://suzumemcp.dttjp.com/rpm/gpg.key` (GitHub direct link for `curl`: `https://raw.githubusercontent.com/SuzumeMCP/rpm/gh-pages/gpg.key`)
 
-## 🐧 使い方（予定・パッケージ未公開）
+> 🔑 **Public key status:** `gpg.key` and the `repodata/` metadata are placed on the `gh-pages` branch when the first release is published. As of 2026-12-29 they have not been placed yet, so the public key URLs above (both `suzumemcp.dttjp.com/rpm/gpg.key` and the GitHub direct link) cannot be fetched yet. The snippet below becomes usable once the first release is out.
 
-> ⚠️ **注意:** `gpgkey=` に `raw.githubusercontent.com` の GitHub 直リンクを使っているのは、素の `curl` で公開鍵を取得したときに Cloudflare 無料プランの Bot Fight Mode が返す HTTP 403 を回避するためです。
+## 🐧 Usage (planned — no packages published yet)
+
+> ⚠️ **Note:** The `gpgkey=` line uses the `raw.githubusercontent.com` direct link because Cloudflare's free-plan Bot Fight Mode returns HTTP 403 when a plain `curl` requests the public key from `suzumemcp.dttjp.com`.
 
 ```ini
 # /etc/yum.repos.d/suzumemcp.repo
@@ -54,20 +62,28 @@ repo_gpgcheck=1
 gpgkey=https://raw.githubusercontent.com/SuzumeMCP/rpm/gh-pages/gpg.key
 ```
 
-## 🌿 ブランチ構成
+## 🌿 Branch layout
 
-| ブランチ | 内容 |
+| Branch | Contents |
 | :--- | :--- |
-| `main` | README・LICENSE |
-| `gh-pages` | GitHub Pages 配信内容（`.nojekyll`, `index.html`、および将来のメタデータ／公開鍵） |
+| `main` | README, LICENSE, NOTICE |
+| `gh-pages` | GitHub Pages content (`.nojekyll`, `index.html`, and future metadata / public key) |
 
-## 🔗 関連リンク
+## 🔗 Related links
 
-- 🏠 総括・仕様: <https://github.com/SuzumeMCP/suzumemcp>
-- 📚 アーキテクチャ確定仕様 §5・§7: <https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md>
-- 🎀 APT リポジトリ: <https://github.com/SuzumeMCP/apt>
-- [コントリビューションガイド](https://github.com/SuzumeMCP/.github/blob/main/CONTRIBUTING.md) · [セキュリティ](https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md)
+- 🏠 Overview & specs: <https://github.com/SuzumeMCP/suzumemcp>
+- 📚 Confirmed architecture spec §5 · §7: <https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md>
+- 🎀 APT repository: <https://github.com/SuzumeMCP/apt>
+- [Contributing guide](https://github.com/SuzumeMCP/.github/blob/main/CONTRIBUTING.md) · [Security](https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md)
 
-## 📜 ライセンス
+## 🐤 Self-hosted only
 
-MIT — Copyright (c) 2026 SuzumeMCP Contributors
+SuzumeMCP is **self-hosted software**. There is **no official cloud, hosted, or managed SaaS edition** of SuzumeMCP, and the SuzumeMCP Organization does not operate or endorse any third-party hosted service that uses the SuzumeMCP name.
+
+- ✅ Running SuzumeMCP on your own servers, modifying it, embedding it in your own products, or offering it to your own customers or employees is welcome under the Apache License 2.0 — including use by reputable companies.
+- ⚠️ If you run a service based on SuzumeMCP, do not present it as an official SuzumeMCP service or imply endorsement, partnership, or affiliation.
+- 🚫 Under **Apache License 2.0 Section 6**, the "SuzumeMCP" name, wordmark, and logos may not be used in the name, domain, or branding of a hosted service, or in claims of official endorsement / affiliation, without prior written permission. See [NOTICE](NOTICE).
+
+## 📜 License
+
+**Apache License 2.0** — Copyright 2026 SuzumeMCP Contributors. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
