@@ -2,27 +2,29 @@
   <img src="https://raw.githubusercontent.com/SuzumeMCP/.github/main/assets/suzumemcp-banner.png" width="100%" alt="SuzumeMCP" />
 </p>
 
-<h1 align="center">SuzumeMCP</h1>
+# rpm
+
 <p align="center"><b>🍬 rpm — DNF/RPM repository metadata &amp; public key (Fedora / RHEL)</b></p>
 
 <p align="center">
   <a href="https://suzumemcp.dttjp.com">🌐 Official site</a> ・
   <a href="https://github.com/SuzumeMCP">♡ GitHub Organization</a> ・
   <a href="https://github.com/SuzumeMCP/suzumemcp/releases">🎁 Releases</a> ・
-  <a href="https://github.com/SuzumeMCP/plugins">🧸 Plugins</a>
+  <a href="https://github.com/SuzumeMCP/nodes">🧩 Nodes</a> ・
+  <a href="https://github.com/SuzumeMCP/consoles">🖥️ Consoles</a>
 </p>
 
 <p align="center">
   <b>English</b> ・ <a href="README.ja.md">日本語</a>
 </p>
 
-> 🍬 This repository serves **only the metadata and public key of SuzumeMCP's DNF/RPM repository for Fedora / RHEL systems**.
+> 🍬 This repository serves **the metadata and public key of SuzumeMCP's DNF/RPM repository for Fedora / RHEL systems**.
 >
 > ✨ *MCP, from any device.*
 
 > 🚧 **SuzumeMCP is self-hosted only.** There is NO official cloud, hosted, or SaaS edition. See the "Self-hosted only" section below and [NOTICE](NOTICE) for the trademark terms.
 
-- 🌐 Distribution URL (planned): `https://suzumemcp.dttjp.com/rpm/` (GitHub Pages enabled, served from the `gh-pages` branch)
+- 🌐 Distribution URL: `https://suzumemcp.dttjp.com/rpm/` (GitHub Pages, served from the `gh-pages` branch)
 - 📦 What is stored here: only the `stable/repodata/` and `prerelease/repodata/` metadata and `gpg.key`
 - 🚫 **No `.rpm` packages are stored here** — the actual files are uploaded to [`SuzumeMCP/suzumemcp` Releases](https://github.com/SuzumeMCP/suzumemcp/releases), and metadata generated with `createrepo_c --location-prefix="https://github.com/SuzumeMCP/suzumemcp/releases/download/<tag>"` links directly to Releases (no redirect needed)
 
@@ -35,11 +37,9 @@
 
 - Every `.rpm` package must have a GPG signature embedded before it is uploaded to Releases (`rpm --addsign <file>.rpm` or `rpmsign --addsign`)
 - `repodata/repomd.xml` also gets a detached GPG signature (`repomd.xml.asc`)
-- 🔑 Public key (published at the first release): `https://suzumemcp.dttjp.com/rpm/gpg.key` (GitHub direct link for `curl`: `https://raw.githubusercontent.com/SuzumeMCP/rpm/gh-pages/gpg.key`)
+- 🔑 Public key: `https://suzumemcp.dttjp.com/rpm/gpg.key` (GitHub direct link for `curl`: `https://raw.githubusercontent.com/SuzumeMCP/rpm/gh-pages/gpg.key`)
 
-> 🔑 **Public key status:** `gpg.key` and the `repodata/` metadata are placed on the `gh-pages` branch when the first release is published. As of 2026-12-29 they have not been placed yet, so the public key URLs above (both `suzumemcp.dttjp.com/rpm/gpg.key` and the GitHub direct link) cannot be fetched yet. The snippet below becomes usable once the first release is out.
-
-## 🐧 Usage (planned — no packages published yet)
+## 🐧 Usage
 
 > ⚠️ **Note:** The `gpgkey=` line uses the `raw.githubusercontent.com` direct link because Cloudflare's free-plan Bot Fight Mode returns HTTP 403 when a plain `curl` requests the public key from `suzumemcp.dttjp.com`.
 
@@ -62,19 +62,54 @@ repo_gpgcheck=1
 gpgkey=https://raw.githubusercontent.com/SuzumeMCP/rpm/gh-pages/gpg.key
 ```
 
+Published packages and their versions are listed on [`SuzumeMCP/suzumemcp` Releases](https://github.com/SuzumeMCP/suzumemcp/releases).
+
 ## 🌿 Branch layout
 
 | Branch | Contents |
 | :--- | :--- |
 | `main` | README, LICENSE, NOTICE |
-| `gh-pages` | GitHub Pages content (`.nojekyll`, `index.html`, and future metadata / public key) |
+| `gh-pages` | GitHub Pages content (`.nojekyll`, `index.html`, `stable/repodata/`, `prerelease/repodata/`, `gpg.key`) |
 
-## 🔗 Related links
+## 🔗 Related repositories
 
-- 🏠 Overview & specs: <https://github.com/SuzumeMCP/suzumemcp>
-- 📚 Confirmed architecture spec §5 · §7: <https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md>
-- 🎀 APT repository: <https://github.com/SuzumeMCP/apt>
-- [Contributing guide](https://github.com/SuzumeMCP/.github/blob/main/CONTRIBUTING.md) · [Security](https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md)
+- 🏠 Overview & specs: [`SuzumeMCP/suzumemcp`](https://github.com/SuzumeMCP/suzumemcp)
+- 📚 Architecture spec §5 · §7: [`SuzumeMCP/suzumemcp/docs/architecture.md`](https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md)
+- 🎀 APT repository: [`SuzumeMCP/apt`](https://github.com/SuzumeMCP/apt)
+---
+
+## 🐦 About SuzumeMCP
+
+**SuzumeMCP** is an open-source, self-hosted MCP (Model Context Protocol) ecosystem — *MCP, from any device.* It brings together a single **Server**, the outbound-only **Suzume Node Protocol** (`v0.2.0`), the administrative **consoles**, and a catalog of **Nodes** that let any device or service join a Server safely.
+
+### 🏠 Repositories
+
+| Repository | Role |
+| :--- | :--- |
+| [`SuzumeMCP/.github`](https://github.com/SuzumeMCP/.github) | Organization profile and shared community health files (Issue / PR templates, security policy, contribution guide) |
+| [`SuzumeMCP/server`](https://github.com/SuzumeMCP/server) | SuzumeMCP Server — Go engine, four Profiles (MCP / Admin / API / Board), and the specifications in `docs/` |
+| [`SuzumeMCP/suzume-node-protocol`](https://github.com/SuzumeMCP/suzume-node-protocol) | Official Suzume Node Protocol specification and machine-readable schema bundle (`v0.2.0`) |
+| [`SuzumeMCP/nodes`](https://github.com/SuzumeMCP/nodes) | Catalog registry of official and community Nodes (`registry.json`) |
+| [`SuzumeMCP/consoles`](https://github.com/SuzumeMCP/consoles) | Catalog of the administrative consoles — `console-web` and `console-cli` |
+| [`SuzumeMCP/console-web`](https://github.com/SuzumeMCP/console-web) | Administrator WebUI / PWA (Admin Profile) |
+| [`SuzumeMCP/console-cli`](https://github.com/SuzumeMCP/console-cli) | `suzumectl` — GUI-free administrator CLI with cross-OS builds |
+| [`SuzumeMCP/suzumemcp`](https://github.com/SuzumeMCP/suzumemcp) | Umbrella repository: overview, architecture spec, API Single Source of Truth, and integrated Stable / PreRelease releases |
+| [`SuzumeMCP/suzumemcp.github.io`](https://github.com/SuzumeMCP/suzumemcp.github.io) | Landing page, documentation site, and auto-update JSON (`/update/stable.json`, `/update/prerelease.json`) |
+| [`SuzumeMCP/apt`](https://github.com/SuzumeMCP/apt) | APT repository metadata and public key for Debian / Ubuntu (`/apt/`) |
+| [`SuzumeMCP/rpm`](https://github.com/SuzumeMCP/rpm) | DNF/RPM repository metadata and public key for Fedora / RHEL (`/rpm/`) |
+
+### 🌐 Distribution & documents
+
+- Official site: <https://suzumemcp.dttjp.com> · Organization: <https://github.com/SuzumeMCP>
+- Releases: <https://github.com/SuzumeMCP/suzumemcp/releases>
+- Auto-update JSON: `https://suzumemcp.dttjp.com/update/stable.json`, `https://suzumemcp.dttjp.com/update/prerelease.json`
+- Package repositories: `https://suzumemcp.dttjp.com/apt/` (APT), `https://suzumemcp.dttjp.com/rpm/` (DNF/RPM)
+- Shared conventions: [`REPOSITORY_LAYOUT.md`](https://github.com/SuzumeMCP/.github/blob/main/docs/REPOSITORY_LAYOUT.md) · [`CONVENTIONS.md`](https://github.com/SuzumeMCP/.github/blob/main/docs/CONVENTIONS.md)
+
+### 🤝 Contributing
+
+- [Contributing guide](https://github.com/SuzumeMCP/.github/blob/main/CONTRIBUTING.md) (Apache License 2.0 + DCO sign-off)
+- [Support](https://github.com/SuzumeMCP/.github/blob/main/SUPPORT.md) · [Security policy](https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md) · [Code of Conduct](https://github.com/SuzumeMCP/.github/blob/main/CODE_OF_CONDUCT.md)
 
 ## 🐤 Self-hosted only
 
